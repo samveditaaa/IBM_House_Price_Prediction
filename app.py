@@ -1,9 +1,18 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 
 # Load trained model
-model = joblib.load("house_price_model.pkl")
+@st.cache_resource
+def load_model():
+    return joblib.load(Path(__file__).resolve().parent / "house_price_model.pkl")
+
+try:
+    model = load_model()
+except (FileNotFoundError, ImportError, AttributeError, ValueError) as exc:
+    st.error("The saved model could not be loaded. Check the model artifact and scikit-learn version.")
+    st.stop()
 
 st.set_page_config(
     page_title="House Price Predictor",
