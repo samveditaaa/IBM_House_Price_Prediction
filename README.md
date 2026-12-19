@@ -2,54 +2,51 @@
 
 **AICTE | IBM SkillsBuild Data Analytics with AI Internship 2026 | BharatCares**
 
-## Overview
-An end-to-end machine-learning regression project for estimating house prices from property characteristics.
+A Streamlit app that estimates a house price from seven property features using a pre-trained regression model.
 
-## Features
-- Data inspection and missing-value analysis
-- Descriptive statistics
-- House-price distribution
-- Square-footage vs price analysis
-- Bedrooms vs price box plot
-- Correlation heatmap
-- Linear, Ridge and Lasso Regression
-- MAE, RMSE and R² evaluation
-- Joblib model saving
-- Streamlit prediction interface
+## Live app setup
 
-## Dataset
-`house_price_regression_dataset.csv`
+The repository includes the model artifact `house_price_model.pkl`; no notebook execution or model retraining is needed to deploy the predictor.
 
-Columns:
-`Square_Footage`, `Num_Bedrooms`, `Num_Bathrooms`, `Year_Built`, `Lot_Size`, `Garage_Size`, `Neighborhood_Quality`, `House_Price`
+1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
+2. Select **Create app → Deploy a public app from GitHub**.
+3. Repository: `samveditaaa/IBM_House_Price_Prediction`
+4. Branch: `main`
+5. Main file path: `app.py`
+6. Click **Deploy**. The cloud service installs `requirements.txt` and runs the app.
 
-## Run
-```bash
-pip install -r requirements.txt
-jupyter notebook
-```
-Run the notebook to create `house_price_model.pkl`, then:
+If a model loading error appears, inspect **Manage app → Logs** for the underlying error. A model saved under one version of scikit-learn may need to be re-exported or run with a compatible version. Do not retrain the artifact without validating prediction changes.
+
+## Run locally
 
 ```bash
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app normally opens at `http://localhost:8501`.
+## Predictor inputs
 
-## Project Structure
-```text
-house_price_regression_dataset.csv
-Samvedita_House_Price_Prediction.ipynb
-app.py
-house_price_model.pkl
-requirements.txt
-README.md
-```
+- Square footage
+- Bedrooms and bathrooms
+- Year built
+- Lot size
+- Garage size
+- Neighborhood quality
 
-## Observed Test Run
-The development run used an 80/20 train-test split and produced approximately:
-- Linear Regression: MAE 8174.58, RMSE 10071.48, R² 0.998426
-- Ridge Regression: MAE 8241.59, RMSE 10123.29, R² 0.998410
-- Lasso Regression: MAE 8174.61, RMSE 10071.50, R² 0.998426
+The output is an estimated house price in US dollars. Predictions are educational estimates, not property appraisals.
 
-During Streamlit testing, a sample prediction displayed `$465,322.87`. The result changes with the input values.
+## Dataset and analysis
+
+`house_price_regression_dataset.csv` contains `Square_Footage`, `Num_Bedrooms`, `Num_Bathrooms`, `Year_Built`, `Lot_Size`, `Garage_Size`, `Neighborhood_Quality`, and `House_Price`.
+
+`analysis.py` explores the dataset and evaluates Linear, Ridge and Lasso Regression. To run the separate exploratory analysis locally, install its plotting dependencies (`matplotlib`, `seaborn`) as well. Running `analysis.py` writes over `house_price_model.pkl`, so keep a backup if you intend to compare it with the supplied trained model.
+
+## Included files
+
+- `app.py`: Streamlit interface
+- `house_price_model.pkl`: pre-trained model
+- `house_price_regression_dataset.csv`: training dataset
+- `analysis.py`: exploration and model training
+- `requirements.txt`: web app dependencies
+
+**Author:** Samvedita Soumya
